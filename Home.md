@@ -16,11 +16,12 @@ Open linux shell.
 # Create working diractory.
 mkdir tudigi-gt.
 cd tudigi-gt
-# Get exported zip file.
-wget http://ocr-bw.bib.uni-mannheim.de/escriptorium/media/users/73/export_doc292_fruhromantik_alto_202303101120.zip
 mkdir gt
 cd gt
-unzip ../export_doc292_fruhromantik_alto_202303101120.zip
+# Get exported zip file.
+wget http://ocr-bw.bib.uni-mannheim.de/escriptorium/media/users/73/export_doc292_fruhromantik_alto_202303101120.zip
+# Extract files from zip file.
+unzip export_doc292_fruhromantik_alto_202303101120.zip
 ```
 
 Export OCR from eScriptorium.
