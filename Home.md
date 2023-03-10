@@ -42,6 +42,22 @@ perl -i -ne "tr|\r||d; next if /^\s*$/;print" */*.xml
 # Remove GT files without GT.
 rm -f $(grep -L 'CONTENT="..*"' gt/*.xml)
 
+# Collect GT and OCR results in a single directory.
+(
+# Create alto directory.
+mkdir alto
+# Switch to alto directory.
+cd alto
+# Link all OCR results.
+ln -s ../ocr/*.xml .
+# Overwrite links by manual transcriptions.
+ln -sf ../gt/*.xml .
+# Change names of ALTO links to fit the image names.
+for i in $(ls *.xml | sort -n | sed s/_.*//); do i1=$(expr $i + 1); mv -v ${i}_*.xml $(printf %08d $i1).xml; done
+)
+```
+
+
 
 
 
