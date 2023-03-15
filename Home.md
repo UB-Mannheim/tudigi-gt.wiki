@@ -1,7 +1,10 @@
 Welcome to the tudigi-gt wiki!
 
 ##  About this repository
-...
+
+This repository contains ground truth which was created during an internship.
+The selected book is from the digital collections of [ULB Darmstadt](https://www.ulb.tu-darmstadt.de/).
+A copy with fulltext can be regarded  [here](https://dfg-viewer.de/show/?tx_dlf[id]=https%3A%2F%2Fub-backup.bib.uni-mannheim.de%2F~stweil%2Fgt%2Ftudigi-gt%2FGK-9099-S322-1%2Fmets.xml) with the DFG viewer. The generated [ALTO files](https://ub-backup.bib.uni-mannheim.de/~stweil/gt/tudigi-gt/GK-9099-S322-1/alto/) are also available online.
 
 ##  About the work done
 ...
@@ -64,7 +67,22 @@ for f in $(grep -L fileIdent *.xml); do p=$(echo $f| sed s/_.*//); t=${p}_$(grep
 )
 ```
 
+Now add the ALTO files to the METS file. This is done with OCR-D technology.
 ```
-# Get METS file.
-wget http://tudigit.ulb.tu-darmstadt.de/mets/GK-9099-S322-1.xml
+# Prepare virtual environment.
+python3 -m venv venv
+source venv/bin/activate
+
+#  Update pip and install ocrd.
+pip install -U pip ocrd
+
+# Clone original METS file.
+ocrd workspace clone http://tudigit.ulb.tu-darmstadt.de/mets/GK-9099-S322-1.xml
+
+# Add ALTO files to METS file.
+ocrd --log-level INFO workspace bulk-add -r 'alto/(?P<pageid>[^/]+)_.*.xml' -G FULLTEXT --file-id 'filefulltext0{{ pageid }}' --page-id='phys0{{ pageid }}' --mimetype text/xml alto/*.xml
+
+# Fix links for ALTO files in METS file.
+perl -pi -e s,alto,https://ub-backup.bib.uni-mannheim.de/~stweil/gt/tudigi-gt/GK-9099-S322-1/alto, mets.xml
+perl -pi -e 's/LOCTYPE="OTHER" OTHERLOCTYPE="FILE"/LOCTYPE="URL"/' mets.xml
 ```
