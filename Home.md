@@ -50,6 +50,8 @@ perl -i -ne "tr|\r||d; next if /^\s*$/;print" */*.xml
 # Remove GT files without GT.
 rm -f $(grep -L 'CONTENT="..*"' gt/*.xml)
 
+wget http://tudigit.ulb.tu-darmstadt.de/mets/GK-9099-S322-1.xml
+
 # Collect GT and OCR results in a single directory.
 (
 # Create alto directory.
