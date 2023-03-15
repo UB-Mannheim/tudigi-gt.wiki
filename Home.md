@@ -60,6 +60,7 @@ ln -sf ../gt/*.xml .
 # Change names of ALTO links to fit the image names.
 for f in $(grep -l fileIdent *.xml); do t=$(grep fileIdent $f|sed s/.*GK-9099-S322-1.//|sed s/.jpg.*/.xml/); mv -iv $f $t; done
 for f in GK*.xml; do t=$(grep fileName $f|sed s/.*_//|sed s/.jpg.*/_0000.xml/); mv -iv $f $t; done
+for f in $(grep -L fileIdent *.xml); do p=$(echo $f| sed s/_.*//); t=${p}_$(grep 1.${p}_.....jpg ../GK-9099-S322-1.xml|sed s/.*_//|sed s/.jpg.*/.xml/); mv -iv $f $t; done
 )
 ```
 
