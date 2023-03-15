@@ -22,18 +22,22 @@ cd gt
 wget http://ocr-bw.bib.uni-mannheim.de/escriptorium/media/users/73/export_doc292_fruhromantik_alto_202303101120.zip
 # Extract files from zip file.
 unzip export_doc292_fruhromantik_alto_202303101120.zip
+cd ..
 ```
 
 Export OCR from eScriptorium.
 Copy export file.
 
 ```
-cd ..
 mkdir ocr
 cd ocr
 wget https://ocr-bw.bib.uni-mannheim.de/escriptorium/media/users/73/export_doc292_fruhromantik_alto_202303101149.zip
 unzip export_doc292_fruhromantik_alto_202303101149.zip
+cd ..
+```
 
+Now we clean the ALTO files and collect them in a single directory.
+```
 # Fix access rights of all ALTO files
 chmod +r */*.xml
 
@@ -54,12 +58,12 @@ ln -s ../ocr/*.xml .
 # Overwrite links by manual transcriptions.
 ln -sf ../gt/*.xml .
 # Change names of ALTO links to fit the image names.
-for i in $(ls *.xml | sort -n | sed s/_.*//); do i1=$(expr $i + 1); mv -v ${i}_*.xml $(printf %08d $i1).xml; done
+for f in $(grep -l fileIdent *.xml); do t=$(grep fileIdent $f|sed s/.*GK-9099-S322-1.//|sed s/.jpg.*/.xml/); mv -iv $f $t; done
+for f in GK*.xml; do t=$(grep fileName $f|sed s/.*_//|sed s/.jpg.*/_0000.xml/); mv -iv $f $t; done
 )
 ```
 
-
-
-
-
-
+```
+# Get METS file.
+wget http://tudigit.ulb.tu-darmstadt.de/mets/GK-9099-S322-1.xml
+```
