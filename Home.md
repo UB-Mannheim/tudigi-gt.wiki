@@ -4,7 +4,8 @@ Welcome to the tudigi-gt wiki!
 
 This repository contains ground truth which was created during an internship.
 The selected book is from the digital collections of [ULB Darmstadt](https://www.ulb.tu-darmstadt.de/).
-A copy with fulltext can be regarded  [here](https://dfg-viewer.de/show/?tx_dlf[id]=https%3A%2F%2Fub-backup.bib.uni-mannheim.de%2F~stweil%2Fgt%2Ftudigi-gt%2FGK-9099-S322-1%2Fmets.xml) with the DFG viewer. The generated [ALTO files](https://ub-backup.bib.uni-mannheim.de/~stweil/gt/tudigi-gt/GK-9099-S322-1/alto/) are also available online.
+A copy with fulltext can be viewed [here](https://dfg-viewer.de/show/?tx_dlf[id]=https%3A%2F%2Fub-backup.bib.uni-mannheim.de%2F~stweil%2Fgt%2Ftudigi-gt%2FGK-9099-S322-1%2Fmets.xml) with the DFG viewer.
+The generated [ALTO files](https://ub-backup.bib.uni-mannheim.de/~stweil/gt/tudigi-gt/GK-9099-S322-1/alto/) are also available online.
 
 ##  About the work done
 ...
